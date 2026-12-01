@@ -2,11 +2,13 @@ import './estilos.css'
 import { app, iniciarEstado, setOcultar } from './estado.js'
 import { configurarLista, desenharLista } from './ui/lista.js'
 import { configurarPerfil, abrirPerfil } from './ui/perfil.js'
+import { configurarAdicionar, atualizarAdicionar } from './ui/adicionar.js'
 
 iniciarEstado()
 
 function render() {
   desenharLista()
+  atualizarAdicionar()
 }
 
 app.aoSalvar = () => {
@@ -21,5 +23,6 @@ configurarLista({
   },
 })
 configurarPerfil({ aoFechar: render })
+configurarAdicionar({ aoMudar: render })
 
 render()
