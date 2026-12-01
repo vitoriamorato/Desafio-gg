@@ -1,6 +1,7 @@
 import './estilos.css'
 import { app, iniciarEstado, setOcultar } from './estado.js'
 import { configurarLista, desenharLista } from './ui/lista.js'
+import { configurarPerfil, abrirPerfil } from './ui/perfil.js'
 
 iniciarEstado()
 
@@ -13,11 +14,12 @@ app.aoSalvar = () => {
 }
 
 configurarLista({
-  aoAbrir: () => {},
+  aoAbrir: abrirPerfil,
   aoOcultar: (v) => {
     setOcultar(v)
     render()
   },
 })
+configurarPerfil({ aoFechar: render })
 
 render()
