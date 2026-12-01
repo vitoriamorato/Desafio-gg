@@ -4,6 +4,7 @@ import * as XLSX from 'xlsx'
 import { lerCSV, lerPlanilha, linhasDoXLSX } from '../src/planilha.js'
 import { mapearColunas, CAMPOS } from '../src/colunas.js'
 import { arrumaNome, arrumaArea, iniciais } from '../src/texto.js'
+import { escrever } from '../src/registros.js'
 
 const exemplo = (nome) => readFileSync(new URL('../exemplos/' + nome, import.meta.url))
 const lerA = () => lerPlanilha(linhasDoXLSX(XLSX, exemplo('planilha-a.xlsx')))
@@ -125,7 +126,7 @@ describe('lerPlanilha', () => {
 describe('planilhas de exemplo', () => {
   const CAMPOS_COMUNS = ['nome', 'email', 'area', 'cargo', 'curso', 'entrada', 'habilidades', 'projetos']
   const resumo = (r) =>
-    r.pessoas.map((p) => ({ ...Object.fromEntries(CAMPOS_COMUNS.map((k) => [k, p[k]])), celulas: p.celulas ?? null, reg: p.reg }))
+    r.pessoas.map((p) => ({ ...Object.fromEntries(CAMPOS_COMUNS.map((k) => [k, p[k]])), reg: p.reg.map((e) => e.tipo + ' ' + escrever(e)) }))
 
   it('a planilha A (.xlsx) é lida com as colunas certas', () => {
     const r = lerA()

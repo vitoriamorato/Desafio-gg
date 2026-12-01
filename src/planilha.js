@@ -1,5 +1,6 @@
 import { mapearColunas, INFO } from './colunas.js'
 import { arrumaNome, arrumaArea, sp, uid } from './texto.js'
+import { lerCelulas } from './registros.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -133,7 +134,7 @@ export function lerPlanilha(linhas) {
         const x = String(l[i] ?? '').trim()
         if (x) p.extras[cab[i]] = x
       }
-      p.celulas = Object.fromEntries(CELULAS_REGISTRO.map((k) => [k, v(k)]))
+      p.reg = lerCelulas(Object.fromEntries(CELULAS_REGISTRO.map((k) => [k, v(k)])))
       return p
     })
     .filter((p) => p.nome)
