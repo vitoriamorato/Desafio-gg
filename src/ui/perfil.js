@@ -1,9 +1,9 @@
 import { $, h, icone } from './dom.js'
 import { avatar } from './lista.js'
 import { toast } from './toast.js'
-import { app, salvar, setOcultar, doTipo } from '../estado.js'
+import { app, salvar, setOcultar, doTipo, pendentes, atrasadas, atrasada, ordemT } from '../estado.js'
 import { CAMPOS, INFO } from '../colunas.js'
-import { CAT, GRAV, SIT, fmtData, hoje, novoRegistro } from '../registros.js'
+import { CAT, GRAV, SIT, fmtData, hoje, novoRegistro, prazo } from '../registros.js'
 import { plural, sp } from '../texto.js'
 
 let atual = null
@@ -95,9 +95,72 @@ export function renderPerfil(foco) {
   if (foco) d.querySelector(foco)?.focus()
 }
 
-/** Espaço para o painel "A fazer". */
-function painelExtra() {
-  return null
+/** "A fazer" em largura total, com as colunas Pendentes e Feitas. */
+function painelExtra(p) {
+  const t = 't'
+  const box = h('section', { class: 'box k-t wide', 'aria-labelledby': 'pht' })
+  const bd = h('div', { class: 'bd' })
+  const pend = pendentes(p).sort((x, y) => ordemT(x).localeCompare(ordemT(y)))
+  const feitas = doTipo(p, t)
+    .filter((e) => e.feito)
+    .sort((x, y) => ordemT(y).localeCompare(ordemT(x)))
+  const lt = atrasadas(p).length
+  const resumo = [plural(pend.length, 'pendente', 'pendentes'), lt ? plural(lt, 'atrasada', 'atrasadas') : '', plural(feitas.length, 'feita', 'feitas')]
+    .filter(Boolean)
+    .join(' · ')
+  box.append(cabecalho(t, 'A fazer', resumo, 'Nova tarefa'))
+  if (formAberto[t]) bd.append(formulario(p, t))
+  const coluna = (titulo, arr, vazio) =>
+    h(
+      'div',
+      {},
+      h('h4', {}, h('span', {}, titulo), h('span', {}, String(arr.length))),
+      arr.length ? arr.map((e) => tarefa(p, e)) : h('p', { class: 'hint' }, vazio),
+    )
+  bd.append(
+    h(
+      'div',
+      { class: 'tcols' },
+      coluna('Pendentes', pend, 'Nada pendente. Use “Nova tarefa” para entregas, reuniões e afazeres.'),
+      coluna('Feitas', feitas, 'Nada concluído ainda.'),
+    ),
+  )
+  box.append(bd)
+  return box
+}
+
+function tarefa(p, e) {
+  const pz = prazo(e)
+  const late = atrasada(e)
+  return h(
+    'div',
+    { class: 'task' + (e.feito ? ' done' : late ? ' late' : '') },
+    h('input', {
+      type: 'checkbox',
+      id: 'ck' + e.id,
+      checked: e.feito,
+      onchange: (ev) => {
+        e.feito = ev.target.checked
+        e.stx = e.feito ? 'Feito' : 'Pendente'
+        salvar()
+        renderPerfil('#ck' + e.id)
+        toast(e.feito ? 'Marcada como feita.' : 'Voltou para pendentes.')
+      },
+    }),
+    h(
+      'div',
+      {},
+      h('label', { for: 'ck' + e.id }, e.txt || '(sem descrição)'),
+      h(
+        'div',
+        { class: 'mt' },
+        h('span', {}, e.cat || 'Tarefa'),
+        e.proj ? h('span', {}, '· ' + e.proj) : null,
+        pz ? h('span', { class: 'pill ' + pz.c }, pz.txt) : null,
+        h('button', { type: 'button', class: 'link', 'aria-label': 'Remover tarefa: ' + e.txt, onclick: () => removerRegistro(p, e) }, 'Remover'),
+      ),
+    ),
+  )
 }
 
 function tabelaDados(p) {

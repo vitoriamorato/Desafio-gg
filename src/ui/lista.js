@@ -1,5 +1,6 @@
 import { $, h } from './dom.js'
-import { app, doTipo, abertos, pendentes, atrasadas, areasDe } from '../estado.js'
+import { app, doTipo, abertos, pendentes, atrasadas, areasDe, ordemT } from '../estado.js'
+import { diasAte, MES } from '../registros.js'
 import { norm, plural, iniciais } from '../texto.js'
 
 /** Cores das áreas, uma por área em ordem alfabética: [fundo claro, texto escuro, tom do meio]. */
@@ -68,6 +69,36 @@ function desenharNumeros(P, areas) {
   $('#stats').replaceChildren(...st.map(([c, l, n, s]) => h('div', { class: 'stat ' + c }, h('b', {}, n), h('span', {}, l), s ? h('small', {}, s) : null)))
 }
 
+/** Tarefas pendentes com data até 7 dias à frente, incluindo as atrasadas, por data e hora. */
+export function proximos7Dias(P, agora = new Date()) {
+  return P.flatMap((p) => pendentes(p).filter((e) => e.data && diasAte(e.data, agora) <= 7).map((e) => ({ p, e }))).sort((x, y) =>
+    ordemT(x.e).localeCompare(ordemT(y.e)),
+  )
+}
+
+const MAX_AGENDA = 8
+
+function desenharAgenda(P) {
+  const ag = proximos7Dias(P)
+  const box = $('#agenda')
+  box.replaceChildren()
+  if (!ag.length) box.append(h('p', { class: 'empty' }, 'Nada marcado para os próximos 7 dias.'))
+  for (const { p, e } of ag.slice(0, MAX_AGENDA)) {
+    const d = diasAte(e.data)
+    const [, mes, dia] = e.data.split('-')
+    const quando = d < 0 ? 'atrasada' : d === 0 ? 'hoje' : ''
+    box.append(
+      h(
+        'button',
+        { type: 'button', class: 'ag', onclick: () => aoAbrir(p) },
+        h('span', { class: 'dia' + (d < 0 ? ' late' : d === 0 ? ' hoje' : '') }, h('b', {}, dia), h('span', {}, MES[+mes - 1])),
+        h('span', {}, h('strong', {}, e.txt || e.cat || 'Tarefa'), h('small', {}, [p.nome, e.cat, quando, e.hora].filter(Boolean).join(' · '))),
+      ),
+    )
+  }
+  if (ag.length > MAX_AGENDA) box.append(h('p', { class: 'note' }, 'e mais ' + (ag.length - MAX_AGENDA) + ' nos perfis.'))
+}
+
 function filtrar(P) {
   const q = norm($('#busca').value)
   const a = $('#filtro').value
@@ -121,6 +152,7 @@ export function desenharLista() {
   $('#fonteInfo').textContent = app.state.fonte === 'exemplo' ? 'Membros de exemplo, com dados fictícios' : ''
   $('#avisoSalvar').hidden = app.podeSalvar
   desenharNumeros(P, areas)
+  desenharAgenda(P)
 
   const vis = filtrar(P)
   $('#contagem').textContent = 'mostrando ' + vis.length + ' de ' + P.length
