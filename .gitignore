@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.vscode/
+test-results/
+playwright-report/
+
+# Nunca subir planilha real. Só os exemplos fictícios da pasta exemplos/ entram no repositório.
+*.xlsx
+*.xls
+*.csv
+!exemplos/*.xlsx
+!exemplos/*.xls
+!exemplos/*.csv

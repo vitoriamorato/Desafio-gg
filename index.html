@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Perfis dos membros do CITi: destaques, pontos de atenção e tarefas. Tudo fica no seu navegador." />
+    <title>Perfis do CITi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1c.6 5.6 4.4 9.4 11 11-6.6 1.6-10.4 5.4-11 11-.6-5.6-4.4-9.4-11-11C7.6 10.4 11.4 6.6 12 1z" /></svg>
+        <h1>Perfis do CITi</h1>
+        <p class="sub">O que floresce nos projetos, o que pede um olhar atento e o que vem pela frente.</p>
+        <span class="lock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          Tudo fica no seu navegador. Nenhum dado vai para servidor.
+        </span>
+        <canvas id="campo" aria-hidden="true"></canvas>
+      </header>
+
+      <main>
+        <section class="panel" id="lista" aria-labelledby="t-membros">
+          <div class="sec sec-top">
+            <h2 id="t-membros">Membros</h2>
+            <small id="fonteInfo"></small>
+          </div>
+          <p class="aviso" id="avisoSalvar" hidden>
+            Este navegador não deixa guardar dados. O que você registrar some ao fechar a página: antes de sair, use “Baixar planilha atualizada” no fim da página.
+          </p>
+          <div class="tools">
+            <div><label class="f" for="busca">Buscar por nome</label><input type="search" id="busca" placeholder="Ex.: Ana" autocomplete="off" /></div>
+            <div><label class="f" for="filtro">Área</label><select id="filtro"></select></div>
+            <div><label class="f" for="mostrar">Mostrar</label><select id="mostrar"></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="ocultar" /> Ocultar pontos de atenção <small>para projetar a tela numa reunião</small></label>
+          <div class="stats" id="stats"></div>
+          <div id="agendaBox">
+            <div class="sec"><h3>Próximos 7 dias</h3><small>entregas, reuniões e tarefas pendentes</small></div>
+            <div class="agenda" id="agenda"></div>
+          </div>
+          <div class="sec"><h3>Pessoas</h3><small id="contagem" aria-live="polite"></small></div>
+          <div id="cards"></div>
+        </section>
+
+        <section class="panel" id="perfil" aria-labelledby="pnome" hidden>
+          <div class="ptop">
+            <button class="btn sm" type="button" id="voltar">← Voltar para os membros</button>
+            <button class="link warn" type="button" id="remMembro">Remover membro</button>
+          </div>
+          <div id="perfilConteudo"></div>
+        </section>
+
+        <section class="panel" id="adicionar" aria-labelledby="t-adicionar">
+          <h2 id="t-adicionar">Adicionar membros</h2>
+          <p class="aviso" id="avisoEx" hidden></p>
+          <div class="add-grid">
+            <div class="sub-box">
+              <h3>Enviar planilha</h3>
+              <div class="drop" id="drop">
+                <input class="sr" type="file" id="arquivo" accept=".xlsx,.xls,.csv" />
+                <label class="btn pri sm" for="arquivo">Escolher .xlsx ou .csv</label>
+                <p>ou arraste o arquivo para cá. As colunas são reconhecidas mesmo com nomes diferentes.</p>
+              </div>
+              <fieldset class="modo" id="modo">
+                <legend class="sr">O que fazer com a lista atual</legend>
+                <label><input type="radio" name="modo" value="somar" checked /><span>Somar à lista atual <small>quem já existe é atualizado</small></span></label>
+                <label><input type="radio" name="modo" value="sub" /><span>Substituir a lista <small>começa do zero com a planilha nova</small></span></label>
+              </fieldset>
+              <p id="status" aria-live="polite"></p>
+              <div class="maps" id="mapa"></div>
+            </div>
+            <form class="sub-box" id="novoMembro" novalidate>
+              <h3>Adicionar uma pessoa</h3>
+              <div class="fgrid">
+                <div class="full"><label class="f" for="nmNome">Nome</label><input type="text" id="nmNome" autocomplete="off" required /></div>
+                <div><label class="f" for="nmCargo">Cargo</label><input type="text" id="nmCargo" autocomplete="off" /></div>
+                <div><label class="f" for="nmArea">Área</label><input type="text" id="nmArea" list="areasList" autocomplete="off" /><datalist id="areasList"></datalist></div>
+                <div class="full"><label class="f" for="nmEmail">E-mail</label><input type="email" id="nmEmail" autocomplete="off" /></div>
+              </div>
+              <p class="fe" id="nmErro" aria-live="polite"></p>
+              <button class="btn pri sm" type="submit">Adicionar pessoa</button>
+            </form>
+          </div>
+          <div class="exp">
+            <h3>Guardar e compartilhar</h3>
+            <p>
+              Tudo o que você vê e registra fica salvo neste navegador. Para guardar de vez e passar para o time, baixe a planilha atualizada: ela traz as colunas Destaques,
+              Pontos de atenção e Tarefas preenchidas, e pode ser enviada aqui de novo.
+            </p>
+            <div class="row">
+              <button class="btn sm" type="button" id="baixar">Baixar planilha atualizada (.csv)</button>
+              <button class="btn sm" type="button" id="copiar">Copiar como CSV</button>
+              <button class="link warn" type="button" id="limpar">Apagar dados deste navegador</button>
+            </div>
+            <p class="note" id="expMsg" aria-live="polite"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

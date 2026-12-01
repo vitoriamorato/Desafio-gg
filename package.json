@@ -1,0 +1,22 @@
+{
+  "name": "perfis-citi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Perfis do CITi: lê a planilha de membros no navegador, sem servidor.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "exemplos": "node scripts/gerar-exemplos.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

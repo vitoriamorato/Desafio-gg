@@ -1,0 +1,16 @@
+/* Base provisória: o visual completo entra na etapa de visual. */
+:root {
+  color-scheme: light;
+  --bg: #f6e8ee;
+  --paper: #fffafc;
+  --line: #eed6e0;
+  --ink: #24182a;
+  --mut: #66566b;
+  --plum: #3a1426;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 'Nunito', system-ui, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px 12px 64px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 24px; margin: 20px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
