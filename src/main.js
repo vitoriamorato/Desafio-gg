@@ -3,6 +3,7 @@ import { app, iniciarEstado, setOcultar } from './estado.js'
 import { configurarLista, desenharLista } from './ui/lista.js'
 import { configurarPerfil, abrirPerfil } from './ui/perfil.js'
 import { configurarAdicionar, atualizarAdicionar } from './ui/adicionar.js'
+import { iniciarCampo } from './ui/campo-flores.js'
 
 iniciarEstado()
 
@@ -24,5 +25,6 @@ configurarLista({
 })
 configurarPerfil({ aoFechar: render })
 configurarAdicionar({ aoMudar: render })
+iniciarCampo(document.querySelector('#campo'))
 
 render()
