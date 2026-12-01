@@ -1,0 +1,14 @@
+{
+	# O Railway já cuida do HTTPS; o Caddy só serve HTTP dentro do container.
+	auto_https off
+	admin off
+}
+
+# O Railway informa a porta na variável PORT; sem ela, usa 3000.
+:{$PORT:3000} {
+	root * dist
+	encode gzip
+	# Endereço que não é arquivo cai no index.html.
+	try_files {path} /index.html
+	file_server
+}

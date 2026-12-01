@@ -1,0 +1,17 @@
+node_modules
+dist
+.git
+.github
+.vscode
+*.local
+
+# Nunca levar planilha real para dentro da imagem. Só os exemplos fictícios.
+*.xlsx
+*.xls
+*.csv
+**/*.xlsx
+**/*.xls
+**/*.csv
+!exemplos/*.xlsx
+!exemplos/*.xls
+!exemplos/*.csv
